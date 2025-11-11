@@ -1,0 +1,239 @@
+.board-row {
+  display: flex;
+  justify-content: center;
+}
+
+.board-row:not(:last-child) {
+  margin-bottom: 6px;
+}
+
+.square {
+  width: 80px;
+  height: 80px;
+  background: #290404;
+  border: 2px solid #000000;
+  font-size: 36px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  margin: 2px;
+  border-radius: 10px;
+}
+
+.square:hover {
+  background: #0483f2;
+  transform: translateY(-2px);
+}
+
+.status {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.game {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  padding: 20px;
+}
+
+.game-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* index.css */
+
+/* Reset minim */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body / container */
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(135deg, #3858d5 0%, #0176fc 100%);
+  color: #223;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+/* Main game wrapper */
+.game {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 28px;
+  align-items: start;
+  width: 100%;
+  max-width: 920px;
+  background: rgb(4, 143, 156);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(32, 40, 60, 0.08);
+}
+
+/* Mobile: stack columns */
+@media (max-width: 760px) {
+  .game {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Board area */
+.game-board {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Info column */
+.game-info {
+  padding: 12px;
+  border-left: 1px solid rgba(34, 34, 34, 0.06);
+}
+
+/* Status text */
+.status {
+  font-weight: 600;
+  margin-bottom: 16px;
+  font-size: 16px;
+  color: #0b1220;
+}
+
+/* Board rows and grid */
+.board-row {
+  display: flex;
+}
+
+/* Square button */
+.square {
+  width: 86px;
+  height: 86px;
+  margin: 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(16, 24, 40, 0.08);
+  background: linear-gradient(180deg, #100eba 0%, #0f88eb 100%);
+  font-size: 36px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms;
+  user-select: none;
+  color: #0b1220;
+  box-shadow: 0 6px 14px rgba(12, 18, 30, 0.04);
+}
+
+/* Slightly smaller squares on small screens */
+@media (max-width: 420px) {
+  .square {
+    width: 64px;
+    height: 64px;
+    margin: 4px;
+    font-size: 28px;
+  }
+}
+
+/* Hover / active states */
+.square:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(12, 18, 30, 0.08);
+}
+
+.square:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Disabled (occupied) look: reduce pointer & subtle color) */
+.square[disabled],
+.square[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.92;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Focus visible for keyboard users */
+.square:focus {
+  outline: 3px solid rgba(59, 130, 246, 0.18);
+  outline-offset: 4px;
+}
+
+/* X and O coloring */
+.square:where(:not(:empty)) {
+  color: #0b1220;
+}
+
+.squareX { color: #0b66ff; } /* optional classes if you add them */
+.squareO { color: #ff4d6d; }
+
+/* Moves list styling */
+.game-info ol {
+  list-style: none;
+  margin-top: 8px;
+  padding-left: 0;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.game-info li + li {
+  margin-top: 8px;
+}
+
+.game-info button {
+  background: transparent;
+  border: 1px solid rgba(12, 18, 30, 0.06);
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 120ms, transform 120ms;
+  width: 100%;
+  text-align: left;
+}
+
+.game-info button:hover {
+  transform: translateX(6px);
+  background: rgba(15, 23, 42, 0.03);
+}
+
+/* Active / current move highlight (you can toggle with a class) */
+.move-current {
+  border-color: rgba(11, 102, 255, 0.18);
+  background: rgba(11, 102, 255, 0.04);
+  font-weight: 600;
+}
+
+/* Smaller helper text */
+.game-info .muted {
+  display: block;
+  color: rgba(2, 6, 23, 0.4);
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* Nice rounded board container */
+.board-wrapper {
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(11,102,255,0.04), rgba(255,255,255,0));
+  border-radius: 14px;
+}
